@@ -38,7 +38,8 @@
           />
           <path
             d="M23 30L28.5 32.5L25.5 35.5L22 33.5L23 30ZM41 30L42 33.5L38.5 35.5L35.5 32.5L41 30ZM32 37.5L35.5 40.5L32 43.5L28.5 40.5L32 37.5ZM25.5 45.5C28 47.5 36 47.5 38.5 45.5"
-            stroke="#a60f2d"`
+            stroke="#a60f2d"
+            stroke-width="2.2"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
@@ -96,24 +97,13 @@
           <li class="nav-item">
             <a href="#" class="nav-link is-active" onclick="return false;">Home</a>
           </li>
-          <li class="nav-item has-menu">
-            <button
-              type="button"
-              class="nav-link has-dropdown"
-              aria-expanded="false"
-              aria-haspopup="true"
-              aria-controls="programs-dropdown"
-            >
+          <li class="nav-item">
+            <button type="button" class="nav-link has-dropdown">
               <span>Programs &amp; Classes</span>
               <svg class="chevron-icon" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true">
                 <path d="M1.4 1.5L6 6.1L10.6 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
-            <ul id="programs-dropdown" class="nav-dropdown" role="menu">
-              <li role="none">
-                <button type="button" class="nav-dropdown-btn" role="menuitem">Volunteer</button>
-              </li>
-            </ul>
           </li>
           <li class="nav-item">
             <button type="button" class="nav-link has-dropdown">
@@ -146,6 +136,9 @@
                 <path d="M1.4 1.5L6 6.1L10.6 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
+          </li>
+          <li class="nav-item">
+            <a href="./volunteer.html" class="nav-link">Volunteer</a>
           </li>
         </ul>
 
@@ -180,35 +173,5 @@
       </div>
     </section>
   </main>
-  <script>
-    (function () {
-      var menuItem = document.querySelector('.nav-item.has-menu');
-      if (!menuItem) return;
-      var trigger = menuItem.querySelector('.has-dropdown');
-      if (!trigger) return;
-
-      function setOpen(open) {
-        menuItem.classList.toggle('is-open', open);
-        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-
-      trigger.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setOpen(!menuItem.classList.contains('is-open'));
-      });
-
-      document.addEventListener('click', function (e) {
-        if (!menuItem.contains(e.target)) {
-          setOpen(false);
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          setOpen(false);
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
