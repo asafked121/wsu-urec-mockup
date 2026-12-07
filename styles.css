@@ -210,8 +210,54 @@ button {
 }
 
 .nav-item {
+  position: relative;
   display: flex;
   align-items: center;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background-color: #ffffff;
+  border: 1px solid var(--wsu-border);
+  border-top: 3px solid var(--wsu-crimson-bright);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  z-index: 30;
+  display: none;
+}
+
+.nav-item.has-menu:hover .nav-dropdown,
+.nav-item.has-menu.is-open .nav-dropdown {
+  display: block;
+}
+
+.nav-item.has-menu:hover .chevron-icon,
+.nav-item.has-menu.is-open .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 11px 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--wsu-text);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-dropdown-btn:hover {
+  background-color: #f7f7f7;
+  color: var(--wsu-crimson-bright);
 }
 
 .nav-link {
@@ -255,6 +301,7 @@ button {
   color: var(--wsu-crimson-bright);
   flex-shrink: 0;
   margin-top: 1px;
+  transition: transform 0.15s ease;
 }
 
 .urec-login-btn {
