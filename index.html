@@ -173,5 +173,14 @@
       </div>
     </section>
   </main>
+  <script>
+    document.addEventListener('click', function (e) {
+      var target = e.target.closest('button, a');
+      if (!target) return;
+      if (target.getAttribute('href') === './volunteer.html') return;
+      e.preventDefault();
+      alert('Only the Volunteer button works on this mockup.');
+    });
+  </script>
 </body>
 </html>
